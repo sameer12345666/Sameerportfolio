@@ -1,0 +1,389 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sameer Samal Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website for a computer science student working in Python and data analytics. Lists skills, five projects (weather app, heart disease and YouTube data analysis, LinkedIn clone, calculator), education, certification and contact details. Styled like a data notebook with a Python code cell at the top. Also called a developer portfolio or resume site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one column that reads like a data notebook. A Python code cell opens the page, then markdown-style sections separated by hairlines. */
+  :root {
+    --bg: #F2F5F8;
+    --surface: #FFFFFF;
+    --ink: #13202C;
+    --muted: #4F5F6E;
+    --line: #D3DBE3;
+    --accent: #B8440B;
+    --accent-ink: #FFFFFF;
+    --code-bg: #F7F9FB;
+    --tok-str: #1B6B4B;
+    --tok-num: #2F5FB3;
+    --tok-com: #6B7A88;
+    --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F1720;
+      --surface: #16212C;
+      --ink: #E7EDF3;
+      --muted: #9FB0BF;
+      --line: #2A3A49;
+      --accent: #FFA24C;
+      --accent-ink: #1A1208;
+      --code-bg: #111B25;
+      --tok-str: #7DD3A8;
+      --tok-num: #8DB7FF;
+      --tok-com: #7A8D9E;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F1720;
+    --surface: #16212C;
+    --ink: #E7EDF3;
+    --muted: #9FB0BF;
+    --line: #2A3A49;
+    --accent: #FFA24C;
+    --accent-ink: #1A1208;
+    --code-bg: #111B25;
+    --tok-str: #7DD3A8;
+    --tok-num: #8DB7FF;
+    --tok-com: #7A8D9E;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  .wrap {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  /* top bar */
+  .top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .75rem 1.5rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line);
+  }
+  .top .brand { font-family: var(--font-mono); font-size: .85rem; color: var(--muted); }
+  .top nav { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; font-family: var(--font-mono); font-size: .82rem; }
+  .top nav a { color: var(--muted); text-decoration: none; }
+  .top nav a:hover { color: var(--accent); }
+  .theme-btn {
+    font: inherit; font-family: var(--font-mono); font-size: .78rem; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: .25rem .6rem; cursor: pointer;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+
+  /* hero */
+  .hero { display: grid; gap: 2rem; padding-block: 3rem 3rem; }
+  @media (min-width: 56rem) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 3rem; }
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 8vw, 4.6rem);
+    line-height: 1; letter-spacing: -.03em; margin: 0 0 1rem; text-wrap: balance;
+  }
+  .eyebrow { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 .9rem; }
+  .lede { font-size: 1.12rem; color: var(--muted); max-width: 34rem; margin: 0 0 1.5rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .btn {
+    display: inline-block; padding: .65rem 1.1rem; border-radius: 4px; font-weight: 600; font-size: .95rem;
+    text-decoration: none; border: 1px solid var(--accent);
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .btn:hover { filter: brightness(1.08); }
+
+  /* code cell */
+  .cell { display: grid; grid-template-columns: auto minmax(0, 1fr); border: 1px solid var(--line); border-radius: 6px; background: var(--code-bg); overflow: hidden; }
+  .gutter { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); padding: .95rem .7rem; border-right: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
+  .cell pre { margin: 0; padding: .95rem 1rem; overflow-x: auto; font-family: var(--font-mono); font-size: .8rem; line-height: 1.7; color: var(--ink); }
+  .cell code { font-family: inherit; }
+  .t-c { color: var(--tok-com); }
+  .t-s { color: var(--tok-str); }
+  .t-n { color: var(--tok-num); }
+  .t-v { color: var(--accent); font-weight: 500; }
+
+  /* sections */
+  section { padding-block: 2.75rem; border-top: 1px solid var(--line); }
+  h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 1.5rem; text-wrap: balance; }
+  h2::before { content: "## "; font-family: var(--font-mono); font-weight: 500; font-size: .75em; color: var(--accent); }
+  .prose p { margin: 0 0 1rem; max-width: 42rem; }
+  .prose p:last-child { margin-bottom: 0; }
+
+  /* skills */
+  .skills { margin: 0; }
+  .skills .row { display: grid; gap: .5rem 2rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+  .skills .row:first-child { border-top: 0; padding-top: 0; }
+  @media (min-width: 44rem) { .skills .row { grid-template-columns: 11rem minmax(0, 1fr); } }
+  .skills dt { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: .25rem; }
+  .skills dd { margin: 0; min-width: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .chip { font-family: var(--font-mono); font-size: .8rem; padding: .2rem .55rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+
+  /* projects */
+  .proj { display: grid; gap: .75rem 2rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+  .list > .proj:first-child { border-top: 0; padding-top: 0; }
+  @media (min-width: 48rem) { .proj { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+  .proj h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.25; margin: 0 0 .6rem; }
+  .proj p { margin: 0 0 .6rem; max-width: 42rem; }
+  .proj p:last-child { margin-bottom: 0; }
+  .meta { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); }
+
+  /* education */
+  .edu { display: grid; gap: .15rem 2rem; padding-block: .95rem; border-top: 1px solid var(--line); }
+  .edu:first-child { border-top: 0; padding-top: 0; }
+  @media (min-width: 44rem) { .edu { grid-template-columns: 10rem minmax(0, 1fr); } }
+  .when { font-family: var(--font-mono); font-size: .85rem; color: var(--muted); }
+  .edu strong { font-weight: 600; }
+  .edu span.sub { color: var(--muted); display: block; }
+
+  /* contact */
+  .contact { display: grid; gap: .75rem; max-width: 36rem; }
+  .line { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  .line .lab { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); width: 3.8rem; }
+  .line .val { font-family: var(--font-mono); font-size: .95rem; overflow-wrap: anywhere; min-width: 0; flex: 1 1 12rem; color: var(--ink); text-decoration: none; }
+  .line a.val:hover { color: var(--accent); }
+  .copy { font: inherit; font-size: .8rem; color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: .25rem .65rem; cursor: pointer; }
+  .copy:hover { border-color: var(--accent); }
+
+  footer { border-top: 1px solid var(--line); padding-block: 1.5rem; font-family: var(--font-mono); font-size: .78rem; color: var(--muted); }
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <span class="brand">sameer_samal.ipynb</span>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="theme" type="button">Switch theme</button>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">B.Tech CSE (Artificial Intelligence)</p>
+      <h1>Sameer Samal</h1>
+      <p class="lede">Fourth-year computer science student who works in Python, cleans and explores data, and builds small tools that run end to end.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="cell" role="group" aria-label="Summary as a Python dictionary">
+      <div class="gutter" aria-hidden="true">In [1]:</div>
+<pre><code><span class="t-c"># who is running this notebook</span>
+<span class="t-v">sameer</span> = {
+    <span class="t-s">"degree"</span>: <span class="t-s">"B.Tech CSE (AI)"</span>,
+    <span class="t-s">"year"</span>: <span class="t-n">4</span>,
+    <span class="t-s">"college"</span>: <span class="t-s">"IIMT College, Greater Noida"</span>,
+    <span class="t-s">"also_studying"</span>: <span class="t-s">"Data Analytics, Aptech"</span>,
+    <span class="t-s">"code_in"</span>: [<span class="t-s">"Python"</span>, <span class="t-s">"C"</span>],
+    <span class="t-s">"spoken"</span>: [<span class="t-s">"English"</span>, <span class="t-s">"Hindi"</span>],
+    <span class="t-s">"open_to"</span>: <span class="t-s">"entry-level roles"</span>,
+}</code></pre>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="prose">
+      <p>I'm a fourth-year B.Tech student in Computer Science and Engineering (Artificial Intelligence) at IIMT College, Greater Noida. I program in Python and C, practise data structures and algorithms, and handle data in Excel and Pandas. I'm also studying Data Analytics at Aptech.</p>
+      <p>I'm looking for an entry-level role where I can use Python, DSA, data analytics, web scraping and AI tools on real projects, and keep growing my technical and professional skills.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <div class="row">
+        <dt>Programming</dt>
+        <dd><div class="chips"><span class="chip">Python</span><span class="chip">C</span><span class="chip">Data structures and algorithms</span><span class="chip">Problem solving</span></div></dd>
+      </div>
+      <div class="row">
+        <dt>Excel</dt>
+        <dd><div class="chips"><span class="chip">Pivot tables</span><span class="chip">VLOOKUP</span><span class="chip">XLOOKUP</span><span class="chip">HLOOKUP</span><span class="chip">Data cleaning</span></div></dd>
+      </div>
+      <div class="row">
+        <dt>Data</dt>
+        <dd><div class="chips"><span class="chip">Data analytics</span><span class="chip">Exploratory analysis</span><span class="chip">Web scraping</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span></div></dd>
+      </div>
+      <div class="row">
+        <dt>Tools</dt>
+        <dd><div class="chips"><span class="chip">Visual Studio Code</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Google Colab</span><span class="chip">Turbo C</span><span class="chip">ChatGPT</span></div></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="list">
+      <article class="proj">
+        <div>
+          <h3>Weather Forecasting Tool</h3>
+          <div class="meta">Python · Weather API</div>
+        </div>
+        <div>
+          <p>Search for a city and see its current weather. The app calls a weather API and shows temperature, conditions, humidity, wind speed, visibility, sunrise time and a weather icon.</p>
+          <p>It handles errors, so a bad city name or a failed request gives a clear message.</p>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div>
+          <h3>Heart Disease Data Analysis</h3>
+          <div class="meta">Python · Pandas · NumPy · Matplotlib · Seaborn</div>
+        </div>
+        <div>
+          <p>Cleaned a heart disease dataset, ran exploratory and statistical analysis, and built visualizations to examine health-related patterns and correlations.</p>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div>
+          <h3>YouTube Dataset Analysis</h3>
+          <div class="meta">Python · Pandas</div>
+        </div>
+        <div>
+          <p>Cleaned and explored a YouTube dataset through data manipulation and exploratory analysis, then examined video and channel trends to pull out useful insights.</p>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div>
+          <h3>LinkedIn Clone</h3>
+          <div class="meta">HTML · CSS · JavaScript</div>
+        </div>
+        <div>
+          <p>An interface for a professional networking platform where users create profiles and connect with other professionals.</p>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div>
+          <h3>Simple Calculator</h3>
+          <div class="meta">Arithmetic app</div>
+        </div>
+        <div>
+          <p>A calculator application that performs basic arithmetic operations.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div>
+      <div class="edu">
+        <div class="when">2023 – Present</div>
+        <div><strong>B.Tech, Computer Science &amp; Engineering (Artificial Intelligence)</strong><span class="sub">IIMT College, Greater Noida · Affiliated to AKTU · Currently in 4th year</span></div>
+      </div>
+      <div class="edu">
+        <div class="when">2026 – Present</div>
+        <div><strong>Data Analytics</strong><span class="sub">Aptech · Currently pursuing</span></div>
+      </div>
+      <div class="edu">
+        <div class="when">2023</div>
+        <div><strong>Class 12, PCM stream</strong><span class="sub">CBSE · 76%</span></div>
+      </div>
+      <div class="edu">
+        <div class="when">2021</div>
+        <div><strong>Class 10</strong><span class="sub">CBSE · 73%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2>Certification and languages</h2>
+    <div>
+      <div class="edu">
+        <div class="when">Certification</div>
+        <div><strong>Advanced IoT</strong><span class="sub">IIMT College of Engineering</span></div>
+      </div>
+      <div class="edu">
+        <div class="when">Languages</div>
+        <div><strong>English, Hindi</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p style="margin:0 0 1.25rem;max-width:36rem">I'm open to entry-level opportunities. Email is the best way to reach me.</p>
+    <div class="contact">
+      <div class="line">
+        <span class="lab">Email</span>
+        <a class="val" id="email-val" href="mailto:sameersamal1947@gmail.com">sameersamal1947@gmail.com</a>
+        <button class="copy" type="button" data-copy="sameersamal1947@gmail.com" data-target="email-val">Copy</button>
+      </div>
+      <div class="line">
+        <span class="lab">Phone</span>
+        <a class="val" id="phone-val" href="tel:9599493422">9599493422</a>
+        <button class="copy" type="button" data-copy="9599493422" data-target="phone-val">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Sameer Samal · 2026</footer>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('theme');
+    function isDark() {
+      var t = root.getAttribute('data-theme');
+      if (t) return t === 'dark';
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    themeBtn.addEventListener('click', function () {
+      root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+    });
+
+    var buttons = document.querySelectorAll('[data-copy]');
+    Array.prototype.forEach.call(buttons, function (btn) {
+      function reset(label) {
+        btn.textContent = label;
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+      }
+      function fallback() {
+        var el = document.getElementById(btn.getAttribute('data-target'));
+        if (el && window.getSelection) {
+          var range = document.createRange();
+          range.selectNodeContents(el);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        reset('Selected');
+      }
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        try {
+          navigator.clipboard.writeText(text).then(function () { reset('Copied'); }, fallback);
+        } catch (e) {
+          fallback();
+        }
+      });
+    });
+  })();
+</script>
+
+</body></html>
